@@ -2,7 +2,7 @@ import json
 import unittest
 from pathlib import Path
 from salary_analysis import load, TARGET
-from salary_atlas_data import cube, standardise, MINIMUM
+from salary_atlas_data import cube, standardise, MINIMUM, model_audit
 from salary_atlas import render
 
 class AtlasTests(unittest.TestCase):
@@ -33,3 +33,16 @@ class AtlasTests(unittest.TestCase):
         self.assertTrue(0<s["coverage22"]<=1 and 0<s["coverage23"]<=1)
     def test_script_escaping(self):
         self.assertIn(r"\u003c/script>",render({"test":"</script>"}))
+
+    def test_audit_matches_recorded_model(self):
+        from salary_analysis import evaluation
+        for f in (self.frame, self.frame.drop_duplicates()):
+            p=evaluation(f)
+            audit=model_audit(f,p)
+            expected=p["test"][p["selected"]]["historical_error_band"]
+            self.assertAlmostEqual(audit["coverage"],expected["observed_2023_coverage"])
+            self.assertEqual(audit["n"],p["test_rows"])
+            rows=[r for r in audit["rows"] if r["field"]=="experience_level"]
+            self.assertTrue(all(r["n"]>=MINIMUM for r in rows))
+            self.assertEqual(sum(r["n"] for r in rows),audit["n"])
+            self.assertAlmostEqual(sum(r["coverage"]*r["n"] for r in rows)/audit["n"],audit["coverage"])

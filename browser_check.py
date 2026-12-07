@@ -41,16 +41,22 @@ with sync_playwright() as p:
             if view=="trends":
                 assert page.locator("#year-chart circle").count()==4
                 assert page.locator("#standard-rows tr").count()==len(data["standardisation"]["rows"])
+                page.locator(".strata summary").click()
+                assert page.locator("#standard-rows").is_visible()
+                page.locator(".strata summary").click()
             if view=="models":
                 assert "$41,735" in page.locator("#holdout").inner_text()
                 page.locator("#model-set").select_option("deduplicated_prediction")
                 assert "$43,520" in page.locator("#holdout").inner_text()
+                assert "Identical rows removed" in page.locator("#audit-caption").inner_text()
+                assert str(data["audit"]["deduplicated_prediction"]["selected"]) == data["metrics"]["deduplicated_prediction"]["selected"]
                 page.locator("#model-set").select_option("prediction")
                 page.locator("#metric").select_option("rmse")
                 assert "$55,794" in page.locator("#holdout").inner_text()
                 page.locator("#metric").select_option("mae")
                 page.locator("#audit-group").select_option("company_location")
                 assert "United States" in page.locator("#audit").inner_text()
+                assert "All reports retained" in page.locator("#audit-caption").inner_text()
                 page.locator("#audit-group").select_option("experience_level")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
             page.evaluate("document.activeElement.blur(); window.scrollTo(0,0)")

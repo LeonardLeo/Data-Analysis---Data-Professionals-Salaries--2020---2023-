@@ -56,8 +56,8 @@ def standardise(frame, minimum=10):
             "standardised23":sum(r["weight"]*r["mean23"] for r in rows),
             "minimum":minimum}
 
-def model_audit(frame, metrics):
-    p=metrics["prediction"]; selected=p["selected"]
+def model_audit(frame, p):
+    selected=p["selected"]
     train,test=split_year(frame,2023)
     model=model_set()[selected]; model.fit(train[CATEGORIES],train[TARGET])
     pred=model.predict(test[CATEGORIES]); y=test[TARGET].to_numpy()
@@ -85,7 +85,8 @@ def build(frame, metrics):
     return {"locations":locations,"minimum":MINIMUM,"full":cube(frame,locations),
             "unique":cube(unique,locations),"standardisation":standardise(frame),
             "metrics":{k:metrics[k] for k in ["years","deduplicated_years","us_share_by_year","prediction","deduplicated_prediction","records","identical_rows"]},
-            "audit":model_audit(frame,metrics)}
+            "audit":{"prediction":model_audit(frame,metrics["prediction"]),
+                     "deduplicated_prediction":model_audit(unique,metrics["deduplicated_prediction"])}}
 
 def from_files(source=SOURCE, metrics_path=Path("results/metrics.json")):
     metrics=json.loads(metrics_path.read_text())
