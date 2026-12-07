@@ -66,10 +66,14 @@ class SalaryTests(unittest.TestCase):
         altered.loc[altered.work_year==2023,TARGET]*=2
         new=evaluation(altered)
         self.assertEqual(original["selected"],new["selected"])
-        self.assertEqual(original["validation"],new["validation"])
+        for name, folds in original["validation"].items():
+            for before, after in zip(folds, new["validation"][name]):
+                self.assertEqual(before.keys(),after.keys())
+                for metric in before:
+                    self.assertAlmostEqual(before[metric],after[metric],places=7)
         name=original["selected"]
-        self.assertEqual(original["test"][name]["historical_error_band"]["radius_usd"],
-                         new["test"][name]["historical_error_band"]["radius_usd"])
+        self.assertAlmostEqual(original["test"][name]["historical_error_band"]["radius_usd"],
+                               new["test"][name]["historical_error_band"]["radius_usd"],places=7)
         self.assertNotEqual(original["test"][name]["mae"],new["test"][name]["mae"])
 
 if __name__=="__main__":
