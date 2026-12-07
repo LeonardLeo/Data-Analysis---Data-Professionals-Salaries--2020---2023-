@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 import pandas as pd
-from salary_analysis import load,split_year,cohorts,model_set,CATEGORIES,TARGET,REMOTE
+from salary_analysis import load,split_year,cohorts,model_set,CATEGORIES,TARGET,REMOTE,GroupMedian,evaluation
 
 SOURCE=Path(__file__).parent/"data/salaries_2023-07-02.csv"
 
@@ -47,6 +47,30 @@ class SalaryTests(unittest.TestCase):
                 f=self.frame.head(1).copy();f[key]=value;f.to_csv(p,index=False)
                 with self.assertRaises(ValueError):
                     load(p)
+
+    def test_group_median_fallback(self):
+        tr,te=split_year(self.frame,2021)
+        model=GroupMedian(minimum=100000).fit(tr[CATEGORIES],tr[TARGET])
+        self.assertTrue((model.predict(te[CATEGORIES])==tr[TARGET].median()).all())
+
+    def test_group_median_matches_supported_group(self):
+        data=pd.DataFrame({"job_title":["A"]*3+["B"],"experience_level":["SE"]*4,
+                           "company_location":["US"]*4})
+        model=GroupMedian(minimum=3).fit(data,[10,20,30,1000])
+        self.assertEqual(model.predict(data.iloc[:1])[0],20)
+        self.assertEqual(model.predict(data.iloc[-1:])[0],25)
+
+    def test_future_pay_does_not_change_model_selection_or_error_band(self):
+        original=evaluation(self.frame)
+        altered=self.frame.copy()
+        altered.loc[altered.work_year==2023,TARGET]*=2
+        new=evaluation(altered)
+        self.assertEqual(original["selected"],new["selected"])
+        self.assertEqual(original["validation"],new["validation"])
+        name=original["selected"]
+        self.assertEqual(original["test"][name]["historical_error_band"]["radius_usd"],
+                         new["test"][name]["historical_error_band"]["radius_usd"])
+        self.assertNotEqual(original["test"][name]["mae"],new["test"][name]["mae"])
 
 if __name__=="__main__":
     unittest.main()

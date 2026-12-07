@@ -65,12 +65,44 @@ def cohorts(frame, keys, minimum=30):
     return out
 
 
+class GroupMedian:
+    """Training-only median benchmark with minimum support and explicit fallback."""
+    levels = (("job_title","experience_level","company_location"),
+              ("experience_level","company_location"), ("experience_level",))
+
+    def __init__(self, minimum=10):
+        self.minimum=minimum
+
+    def fit(self, X, y):
+        data=X.copy()
+        data["_target"]=np.asarray(y)
+        self.overall=float(np.median(y))
+        self.tables=[]
+        for keys in self.levels:
+            group=data.groupby(list(keys),observed=True)["_target"].agg(["size","median"])
+            self.tables.append({k:float(v) for k,v in group.loc[group["size"]>=self.minimum,"median"].items()})
+        return self
+
+    def predict(self,X):
+        result=[]
+        for row in X.to_dict("records"):
+            value=self.overall
+            for keys,table in zip(self.levels,self.tables):
+                key=tuple(row[k] for k in keys) if len(keys)>1 else row[keys[0]]
+                if key in table:
+                    value=table[key]
+                    break
+            result.append(value)
+        return np.asarray(result)
+
+
 def model_set():
     def encoder():
         return ColumnTransformer([("categories",OneHotEncoder(handle_unknown="ignore"),CATEGORIES)],
                                  remainder="drop")
     return {
         "median":make_pipeline(encoder(),DummyRegressor(strategy="median")),
+        "group_median":GroupMedian(),
         "ridge":make_pipeline(encoder(),Ridge(alpha=10)),
         "random_forest":make_pipeline(encoder(),RandomForestRegressor(
             n_estimators=120,min_samples_leaf=8,max_features=.8,random_state=42,n_jobs=2)),
@@ -96,11 +128,14 @@ def errors(y,p):
 def evaluation(frame):
     # Choose model using 2021 and 2022 forward validation only.
     scores={name:[] for name in model_set()}
+    residuals={name:[] for name in scores}
     for year in (2021,2022):
         train,test=split_year(frame,year)
         for name,model in model_set().items():
             model.fit(train[CATEGORIES],train[TARGET])
-            scores[name].append({"year":year,**errors(test[TARGET],model.predict(test[CATEGORIES]))})
+            predictions=model.predict(test[CATEGORIES])
+            scores[name].append({"year":year,**errors(test[TARGET],predictions)})
+            residuals[name].extend(np.abs(predictions-test[TARGET].to_numpy()).tolist())
     selected=min(scores,key=lambda name:np.mean([v["mae"] for v in scores[name]]))
     train,test=split_year(frame,2023)
     results={}
@@ -116,6 +151,11 @@ def evaluation(frame):
                         group_results.append({"field":column,"group":str(label),
                                               **errors(group[TARGET],predictions[group.index])})
             result["subgroups"]=group_results
+            radius=float(np.quantile(residuals[name],.9,method="higher"))
+            result["historical_error_band"]={"nominal_historical_coverage":.9,
+                "radius_usd":radius,
+                "observed_2023_coverage":float(np.mean(np.abs(predictions-test[TARGET].to_numpy())<=radius)),
+                "validation_reports":len(residuals[name])}
         results[name]=result
     return {"validation":scores,"selected":selected,"train_rows":len(train),
             "test_rows":len(test),"test":results,
@@ -129,6 +169,12 @@ def analyse(frame):
     report={"records":len(frame),"identical_rows":len(frame)-len(unique),
             "years":cohorts(frame,["work_year"],1),
             "deduplicated_years":cohorts(unique,["work_year"],1),
+            "us_share_by_year":[{"year":int(year),"n":len(group),
+                "us_share":float(group.company_location.eq("US").mean())}
+                for year,group in frame.groupby("work_year")],
+            "us_full_time_senior_by_year":cohorts(frame[(frame.company_location=="US")&
+                (frame.employee_residence=="US")&(frame.employment_type=="FT")&
+                (frame.experience_level=="SE")],["work_year"]),
             "experience":cohorts(frame,["experience_level"]),
             "remote":cohorts(frame,["remote_ratio"]),
             "countries":cohorts(frame,["company_location"]),
