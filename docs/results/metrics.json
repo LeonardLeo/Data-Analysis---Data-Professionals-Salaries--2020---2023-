@@ -1,0 +1,854 @@
+{
+  "records": 5586,
+  "identical_rows": 2048,
+  "years": [
+    {
+      "work_year": 2020,
+      "n": 73,
+      "median": 79833,
+      "q25": 47899,
+      "q75": 118000,
+      "mean": 103069.34246575342
+    },
+    {
+      "work_year": 2021,
+      "n": 218,
+      "median": 83872,
+      "q25": 54094,
+      "q75": 138750,
+      "mean": 99922.07339449541
+    },
+    {
+      "work_year": 2022,
+      "n": 1646,
+      "median": 132100,
+      "q25": 95000,
+      "q75": 172281.75,
+      "mean": 134708.03159173756
+    },
+    {
+      "work_year": 2023,
+      "n": 3649,
+      "median": 149600,
+      "q25": 110680,
+      "q75": 195000,
+      "mean": 156011.5985201425
+    }
+  ],
+  "deduplicated_years": [
+    {
+      "work_year": 2020,
+      "n": 73,
+      "median": 79833,
+      "q25": 47899,
+      "q75": 118000,
+      "mean": 103069.34246575342
+    },
+    {
+      "work_year": 2021,
+      "n": 216,
+      "median": 82636,
+      "q25": 53868.5,
+      "q75": 136250,
+      "mean": 99501.28703703704
+    },
+    {
+      "work_year": 2022,
+      "n": 1107,
+      "median": 130000,
+      "q25": 85000,
+      "q75": 172200,
+      "mean": 132161.4751580849
+    },
+    {
+      "work_year": 2023,
+      "n": 2142,
+      "median": 147100,
+      "q25": 105500,
+      "q75": 196000,
+      "mean": 153361.39169000933
+    }
+  ],
+  "us_share_by_year": [
+    {
+      "year": 2020,
+      "n": 73,
+      "us_share": 0.4520547945205479
+    },
+    {
+      "year": 2021,
+      "n": 218,
+      "us_share": 0.4541284403669725
+    },
+    {
+      "year": 2022,
+      "n": 1646,
+      "us_share": 0.8134872417982989
+    },
+    {
+      "year": 2023,
+      "n": 3649,
+      "us_share": 0.8810633050150726
+    }
+  ],
+  "us_full_time_senior_by_year": [
+    {
+      "work_year": 2021,
+      "n": 33,
+      "median": 170000,
+      "q25": 150000,
+      "q75": 200000,
+      "mean": 176424.24242424243
+    },
+    {
+      "work_year": 2022,
+      "n": 1026,
+      "median": 146000,
+      "q25": 120000,
+      "q75": 185900,
+      "mean": 153595.8089668616
+    },
+    {
+      "work_year": 2023,
+      "n": 2506,
+      "median": 160000,
+      "q25": 129000,
+      "q75": 202950,
+      "mean": 169297.86632083
+    }
+  ],
+  "experience": [
+    {
+      "experience_level": "EN",
+      "n": 362,
+      "median": 75000,
+      "q25": 50000,
+      "q75": 118840,
+      "mean": 84963.98895027624
+    },
+    {
+      "experience_level": "EX",
+      "n": 180,
+      "median": 195150,
+      "q25": 144885,
+      "q75": 236750,
+      "mean": 193812.11666666667
+    },
+    {
+      "experience_level": "MI",
+      "n": 1083,
+      "median": 103000,
+      "q25": 73546,
+      "q75": 145000,
+      "mean": 111802.95752539243
+    },
+    {
+      "experience_level": "SE",
+      "n": 3961,
+      "median": 152500,
+      "q25": 120000,
+      "q75": 195000,
+      "mean": 159958.8661954052
+    }
+  ],
+  "remote": [
+    {
+      "remote_ratio": 0,
+      "n": 3114,
+      "median": 145000,
+      "q25": 110000,
+      "q75": 190000,
+      "mean": 154241.82530507387
+    },
+    {
+      "remote_ratio": 50,
+      "n": 200,
+      "median": 66107,
+      "q25": 45810.75,
+      "q75": 105066,
+      "mean": 84050.81
+    },
+    {
+      "remote_ratio": 100,
+      "n": 2272,
+      "median": 140000,
+      "q25": 99427.5,
+      "q75": 182750,
+      "mean": 142255.11047535212
+    }
+  ],
+  "countries": [
+    {
+      "company_location": "CA",
+      "n": 116,
+      "median": 126598.5,
+      "q25": 79447.75,
+      "q75": 184150,
+      "mean": 137118.19827586206
+    },
+    {
+      "company_location": "DE",
+      "n": 65,
+      "median": 75648,
+      "q25": 59382,
+      "q75": 120000,
+      "mean": 92767.8
+    },
+    {
+      "company_location": "ES",
+      "n": 91,
+      "median": 47282,
+      "q25": 38868,
+      "q75": 61211,
+      "mean": 57178.83516483517
+    },
+    {
+      "company_location": "FR",
+      "n": 43,
+      "median": 63040,
+      "q25": 50483.5,
+      "q75": 86679.5,
+      "mean": 77788.67441860466
+    },
+    {
+      "company_location": "GB",
+      "n": 289,
+      "median": 92280,
+      "q25": 63980,
+      "q75": 123040,
+      "mean": 105681.69204152249
+    },
+    {
+      "company_location": "IN",
+      "n": 43,
+      "median": 24342,
+      "q25": 18200.5,
+      "q75": 36882,
+      "mean": 32500.581395348836
+    },
+    {
+      "company_location": "US",
+      "n": 4686,
+      "median": 150000,
+      "q25": 117000,
+      "q75": 191475,
+      "mean": 157625.73367477593
+    }
+  ],
+  "jobs": [
+    {
+      "job_title": "Analytics Engineer",
+      "n": 157,
+      "median": 147500,
+      "q25": 116250,
+      "q75": 192000,
+      "mean": 155846.89808917197
+    },
+    {
+      "job_title": "Applied Scientist",
+      "n": 160,
+      "median": 187737.5,
+      "q25": 136000,
+      "q75": 222200,
+      "mean": 188988.375
+    },
+    {
+      "job_title": "Business Intelligence Engineer",
+      "n": 48,
+      "median": 172200,
+      "q25": 104300,
+      "q75": 202800,
+      "mean": 161151.04166666666
+    },
+    {
+      "job_title": "Data Analyst",
+      "n": 866,
+      "median": 106600,
+      "q25": 80000,
+      "q75": 135000,
+      "mean": 110439.8533487298
+    },
+    {
+      "job_title": "Data Architect",
+      "n": 135,
+      "median": 159500,
+      "q25": 115000,
+      "q75": 192564,
+      "mean": 163528.21481481483
+    },
+    {
+      "job_title": "Data Engineer",
+      "n": 1424,
+      "median": 140000,
+      "q25": 106375,
+      "q75": 179042.5,
+      "mean": 145402.82303370786
+    },
+    {
+      "job_title": "Data Manager",
+      "n": 46,
+      "median": 120000,
+      "q25": 89000,
+      "q75": 138750,
+      "mean": 115353.76086956522
+    },
+    {
+      "job_title": "Data Science Manager",
+      "n": 71,
+      "median": 191765,
+      "q25": 152250,
+      "q75": 245100,
+      "mean": 200647.45070422534
+    },
+    {
+      "job_title": "Data Scientist",
+      "n": 1201,
+      "median": 150000,
+      "q25": 115360,
+      "q75": 185900,
+      "mean": 151147.8659450458
+    },
+    {
+      "job_title": "ML Engineer",
+      "n": 60,
+      "median": 183375,
+      "q25": 146500,
+      "q75": 236250,
+      "mean": 185985.38333333333
+    },
+    {
+      "job_title": "Machine Learning Engineer",
+      "n": 521,
+      "median": 172200,
+      "q25": 139500,
+      "q75": 210000,
+      "mean": 175969.48176583493
+    },
+    {
+      "job_title": "Machine Learning Scientist",
+      "n": 43,
+      "median": 165750,
+      "q25": 144500,
+      "q75": 218000,
+      "mean": 174585.39534883722
+    },
+    {
+      "job_title": "Research Engineer",
+      "n": 74,
+      "median": 171000,
+      "q25": 139000,
+      "q75": 228750,
+      "mean": 181324.2027027027
+    },
+    {
+      "job_title": "Research Scientist",
+      "n": 157,
+      "median": 170000,
+      "q25": 144000,
+      "q75": 210000,
+      "mean": 179784.7898089172
+    }
+  ],
+  "us_full_time_2023_remote_by_experience": [
+    {
+      "experience_level": "EN",
+      "remote_ratio": 0,
+      "n": 87,
+      "median": 120000,
+      "q25": 80000,
+      "q75": 150000,
+      "mean": 118442.47126436782
+    },
+    {
+      "experience_level": "EN",
+      "remote_ratio": 100,
+      "n": 47,
+      "median": 71908,
+      "q25": 60000,
+      "q75": 88850,
+      "mean": 79765.44680851063
+    },
+    {
+      "experience_level": "EX",
+      "remote_ratio": 0,
+      "n": 74,
+      "median": 189750,
+      "q25": 145000,
+      "q75": 220000,
+      "mean": 193797.0810810811
+    },
+    {
+      "experience_level": "EX",
+      "remote_ratio": 100,
+      "n": 38,
+      "median": 225000,
+      "q25": 176250,
+      "q75": 255550,
+      "mean": 213782.7894736842
+    },
+    {
+      "experience_level": "MI",
+      "remote_ratio": 0,
+      "n": 320,
+      "median": 128000,
+      "q25": 102000,
+      "q75": 162500,
+      "mean": 135381.4
+    },
+    {
+      "experience_level": "MI",
+      "remote_ratio": 100,
+      "n": 118,
+      "median": 120000,
+      "q25": 94100,
+      "q75": 161125,
+      "mean": 132043.51694915254
+    },
+    {
+      "experience_level": "SE",
+      "remote_ratio": 0,
+      "n": 1642,
+      "median": 160000,
+      "q25": 129300,
+      "q75": 208450,
+      "mean": 172611.09683313032
+    },
+    {
+      "experience_level": "SE",
+      "remote_ratio": 100,
+      "n": 864,
+      "median": 160000,
+      "q25": 125000,
+      "q75": 196000,
+      "mean": 163001.19444444444
+    }
+  ],
+  "prediction": {
+    "validation": {
+      "median": [
+        {
+          "year": 2021,
+          "n": 218,
+          "mae": 49257.46788990826,
+          "median_absolute_error": 34442.5,
+          "rmse": 69868.3912522273,
+          "mean_error": -20089.07339449541
+        },
+        {
+          "year": 2022,
+          "n": 1646,
+          "mae": 62048.869987849335,
+          "median_absolute_error": 52256,
+          "rmse": 77540.14163919543,
+          "mean_error": -51964.03159173755
+        }
+      ],
+      "group_median": [
+        {
+          "year": 2021,
+          "n": 218,
+          "mae": 44464.321100917434,
+          "median_absolute_error": 33473.5,
+          "rmse": 62226.976464900676,
+          "mean_error": -7784.091743119266
+        },
+        {
+          "year": 2022,
+          "n": 1646,
+          "mae": 39481.38183475091,
+          "median_absolute_error": 33750,
+          "rmse": 50215.005443314294,
+          "mean_error": 5990.619380315918
+        }
+      ],
+      "ridge": [
+        {
+          "year": 2021,
+          "n": 218,
+          "mae": 35200.1022521467,
+          "median_absolute_error": 28359.83326874092,
+          "rmse": 48535.92335371084,
+          "mean_error": 10286.210559380355
+        },
+        {
+          "year": 2022,
+          "n": 1646,
+          "mae": 35360.118401411724,
+          "median_absolute_error": 28853.712715619877,
+          "rmse": 46577.47068714562,
+          "mean_error": -1929.2335509302316
+        }
+      ],
+      "random_forest": [
+        {
+          "year": 2021,
+          "n": 218,
+          "mae": 38819.49162749598,
+          "median_absolute_error": 32838.14475783159,
+          "rmse": 52921.64762075242,
+          "mean_error": 6639.227494799208
+        },
+        {
+          "year": 2022,
+          "n": 1646,
+          "mae": 39019.81270687016,
+          "median_absolute_error": 32030.186882853697,
+          "rmse": 49852.36425427749,
+          "mean_error": 10577.194648668825
+        }
+      ]
+    },
+    "selected": "ridge",
+    "train_rows": 1937,
+    "test_rows": 3649,
+    "test": {
+      "median": {
+        "n": 3649,
+        "mae": 52973.36283913401,
+        "median_absolute_error": 42900,
+        "rmse": 69600.08327828694,
+        "mean_error": -26711.598520142506
+      },
+      "group_median": {
+        "n": 3649,
+        "mae": 43941.39339545081,
+        "median_absolute_error": 33900,
+        "rmse": 58870.09145626721,
+        "mean_error": -15412.241298986024
+      },
+      "ridge": {
+        "n": 3649,
+        "mae": 41734.533205400505,
+        "median_absolute_error": 31534.333167449513,
+        "rmse": 55794.15639135699,
+        "mean_error": -11678.798129746529,
+        "subgroups": [
+          {
+            "field": "experience_level",
+            "group": "EN",
+            "n": 184,
+            "mae": 30665.816842832734,
+            "median_absolute_error": 26068.997044529337,
+            "rmse": 38955.55651476934,
+            "mean_error": 2534.4966030586684
+          },
+          {
+            "field": "experience_level",
+            "group": "EX",
+            "n": 125,
+            "mae": 50411.21590164788,
+            "median_absolute_error": 45358.01563493791,
+            "rmse": 62435.98898761589,
+            "mean_error": -9141.623327712501
+          },
+          {
+            "field": "experience_level",
+            "group": "MI",
+            "n": 609,
+            "mae": 34737.84049855911,
+            "median_absolute_error": 26244.709651492827,
+            "rmse": 49142.72897981074,
+            "mean_error": -5947.978336388588
+          },
+          {
+            "field": "experience_level",
+            "group": "SE",
+            "n": 2731,
+            "mae": 43643.37404470769,
+            "median_absolute_error": 32977.503548873356,
+            "rmse": 57794.33270824141,
+            "mean_error": -14030.487011198526
+          },
+          {
+            "field": "company_location",
+            "group": "CA",
+            "n": 65,
+            "mae": 54343.7443990571,
+            "median_absolute_error": 44382.390008788556,
+            "rmse": 68761.05688931496,
+            "mean_error": -32624.339665336025
+          },
+          {
+            "field": "company_location",
+            "group": "ES",
+            "n": 43,
+            "mae": 28797.158901986924,
+            "median_absolute_error": 16747.397380877228,
+            "rmse": 45018.55780763417,
+            "mean_error": -8738.596425314801
+          },
+          {
+            "field": "company_location",
+            "group": "GB",
+            "n": 181,
+            "mae": 43382.633431459246,
+            "median_absolute_error": 30933.90589105396,
+            "rmse": 64875.49696702147,
+            "mean_error": -27502.61672114272
+          },
+          {
+            "field": "company_location",
+            "group": "US",
+            "n": 3215,
+            "mae": 41660.34951673385,
+            "median_absolute_error": 32206.402551247244,
+            "rmse": 54788.236467883005,
+            "mean_error": -10349.27932540587
+          },
+          {
+            "field": "remote_ratio",
+            "group": "0",
+            "n": 2359,
+            "mae": 44124.488647851605,
+            "median_absolute_error": 32977.57575011534,
+            "rmse": 58980.27538790847,
+            "mean_error": -13971.388855943485
+          },
+          {
+            "field": "remote_ratio",
+            "group": "50",
+            "n": 47,
+            "mae": 36304.80956510081,
+            "median_absolute_error": 20158.98155097582,
+            "rmse": 60190.49670253606,
+            "mean_error": -8764.078725371373
+          },
+          {
+            "field": "remote_ratio",
+            "group": "100",
+            "n": 1243,
+            "mae": 37404.11657012449,
+            "median_absolute_error": 28149.645133913087,
+            "rmse": 48986.73502374278,
+            "mean_error": -7438.0662624150855
+          }
+        ],
+        "historical_error_band": {
+          "nominal_historical_coverage": 0.9,
+          "radius_usd": 69806.85484680801,
+          "observed_2023_coverage": 0.8202247191011236,
+          "validation_reports": 1864
+        }
+      },
+      "random_forest": {
+        "n": 3649,
+        "mae": 42640.56044425746,
+        "median_absolute_error": 32349.619854005636,
+        "rmse": 57570.36954220302,
+        "mean_error": -12676.578627277324
+      }
+    },
+    "unseen_job_titles": 167,
+    "unseen_company_locations": 22
+  },
+  "deduplicated_prediction": {
+    "validation": {
+      "median": [
+        {
+          "year": 2021,
+          "n": 216,
+          "mae": 49106.75925925926,
+          "median_absolute_error": 34442.5,
+          "rmse": 69709.32164657698,
+          "mean_error": -19668.287037037036
+        },
+        {
+          "year": 2022,
+          "n": 1107,
+          "mae": 61790.443541102075,
+          "median_absolute_error": 51008,
+          "rmse": 78887.99856320949,
+          "mean_error": -49633.47515808491
+        }
+      ],
+      "group_median": [
+        {
+          "year": 2021,
+          "n": 216,
+          "mae": 44385.74537037037,
+          "median_absolute_error": 33473.5,
+          "rmse": 62174.896200564144,
+          "mean_error": -7365.884259259259
+        },
+        {
+          "year": 2022,
+          "n": 1107,
+          "mae": 40006.19738030714,
+          "median_absolute_error": 33700,
+          "rmse": 51813.02255393058,
+          "mean_error": 2808.5758807588077
+        }
+      ],
+      "ridge": [
+        {
+          "year": 2021,
+          "n": 216,
+          "mae": 35124.061421721,
+          "median_absolute_error": 28359.83326874092,
+          "rmse": 48531.8527872945,
+          "mean_error": 10783.42095287575
+        },
+        {
+          "year": 2022,
+          "n": 1107,
+          "mae": 36764.58333420623,
+          "median_absolute_error": 28932.00340178577,
+          "rmse": 49270.99915635168,
+          "mean_error": -3364.604392637991
+        }
+      ],
+      "random_forest": [
+        {
+          "year": 2021,
+          "n": 216,
+          "mae": 38815.18299631728,
+          "median_absolute_error": 32838.14475783159,
+          "rmse": 53016.39547213344,
+          "mean_error": 7064.450191925086
+        },
+        {
+          "year": 2022,
+          "n": 1107,
+          "mae": 39486.31581607038,
+          "median_absolute_error": 31170.13020058602,
+          "rmse": 51755.51085494954,
+          "mean_error": 6828.99993034394
+        }
+      ]
+    },
+    "selected": "ridge",
+    "train_rows": 1396,
+    "test_rows": 2142,
+    "test": {
+      "median": {
+        "n": 2142,
+        "mae": 57705.75770308123,
+        "median_absolute_error": 47500,
+        "rmse": 75043.34954616461,
+        "mean_error": -33361.39169000934
+      },
+      "group_median": {
+        "n": 2142,
+        "mae": 46223.77637721755,
+        "median_absolute_error": 35430,
+        "rmse": 61617.79498712335,
+        "mean_error": -17054.48132586368
+      },
+      "ridge": {
+        "n": 2142,
+        "mae": 43520.078716720294,
+        "median_absolute_error": 33391.31140319604,
+        "rmse": 58164.86318418224,
+        "mean_error": -12865.746219260884,
+        "subgroups": [
+          {
+            "field": "experience_level",
+            "group": "EN",
+            "n": 131,
+            "mae": 30438.59869721827,
+            "median_absolute_error": 22899.704366813196,
+            "rmse": 39975.14054909453,
+            "mean_error": -3190.9753249172286
+          },
+          {
+            "field": "experience_level",
+            "group": "EX",
+            "n": 91,
+            "mae": 51202.00457858066,
+            "median_absolute_error": 42461.27509109082,
+            "rmse": 63618.09283983934,
+            "mean_error": -12149.900288701314
+          },
+          {
+            "field": "experience_level",
+            "group": "MI",
+            "n": 444,
+            "mae": 37084.68253127815,
+            "median_absolute_error": 28182.50330844379,
+            "rmse": 52327.938560743525,
+            "mean_error": -8232.463207481664
+          },
+          {
+            "field": "experience_level",
+            "group": "SE",
+            "n": 1476,
+            "mae": 46143.340597114446,
+            "median_absolute_error": 36209.187163170485,
+            "rmse": 60783.63094918307,
+            "mean_error": -15162.300842614486
+          },
+          {
+            "field": "company_location",
+            "group": "CA",
+            "n": 58,
+            "mae": 49858.96913184669,
+            "median_absolute_error": 39755.95637517911,
+            "rmse": 63853.412820975405,
+            "mean_error": -25671.288237797082
+          },
+          {
+            "field": "company_location",
+            "group": "GB",
+            "n": 156,
+            "mae": 43676.661559520486,
+            "median_absolute_error": 29433.179300937416,
+            "rmse": 66122.20764859644,
+            "mean_error": -27988.78588818022
+          },
+          {
+            "field": "company_location",
+            "group": "US",
+            "n": 1763,
+            "mae": 43951.01436381037,
+            "median_absolute_error": 35353.35065521725,
+            "rmse": 57280.71155948171,
+            "mean_error": -11343.466677184051
+          },
+          {
+            "field": "remote_ratio",
+            "group": "0",
+            "n": 1272,
+            "mae": 46320.987902637105,
+            "median_absolute_error": 35008.06748028129,
+            "rmse": 62268.00479305083,
+            "mean_error": -17046.80410699772
+          },
+          {
+            "field": "remote_ratio",
+            "group": "50",
+            "n": 47,
+            "mae": 36847.66253861142,
+            "median_absolute_error": 22388.28439103083,
+            "rmse": 60311.04123825517,
+            "mean_error": -8504.544429005247
+          },
+          {
+            "field": "remote_ratio",
+            "group": "100",
+            "n": 823,
+            "mae": 39572.14077733382,
+            "median_absolute_error": 31832.685810473115,
+            "rmse": 51038.070527274074,
+            "mean_error": -6652.709586139095
+          }
+        ],
+        "historical_error_band": {
+          "nominal_historical_coverage": 0.9,
+          "radius_usd": 75221.06551267466,
+          "observed_2023_coverage": 0.8389355742296919,
+          "validation_reports": 1323
+        }
+      },
+      "random_forest": {
+        "n": 2142,
+        "mae": 44840.29185259036,
+        "median_absolute_error": 34322.30951003321,
+        "rmse": 60316.56471659875,
+        "mean_error": -14336.167674370492
+      }
+    },
+    "unseen_job_titles": 115,
+    "unseen_company_locations": 22
+  },
+  "source_sha256": "d88bad7567fe930ae7c4a3d2cafbd7cb35a5faff3afb2031e99d6305c903da0c"
+}
